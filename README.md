@@ -2,7 +2,7 @@
 
 An interactive Streamlit study tool and data explorer for examining early Greek New Testament manuscripts, major textual variants, academic lectures, and 1st–2nd century non-Christian historical sources.
 
-🔗 **Live App:** [Launch NT Textual Criticism Explorer](https://streamlit.app)
+🔗 **Live App:** [Launch NT Textual Criticism Explorer](https://nt-textual-criticism-explorer-muckmhkkwfdhamouv8yqlb.streamlit.app)
 
 ---
 
@@ -38,7 +38,7 @@ An interactive Streamlit study tool and data explorer for examining early Greek 
 
 To run locally:
 ```bash
-git clone https://github.com
+git clone https://https://github.com
 cd nt-textual-criticism-explorer
 pip install -r requirements.txt
 streamlit run nt_explorer.py
