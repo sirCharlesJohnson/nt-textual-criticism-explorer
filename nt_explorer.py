@@ -104,7 +104,8 @@ page = st.sidebar.radio(
         "1. Manuscript Explorer",
         "2. Textual Variant Comparator",
         "3. Historical Jesus & Lecture Hub",
-        "4. Non-Christian Historical Sources"
+        "4. Non-Christian Historical Sources",
+        "5. Synoptic Gospels Comparator"
     )
 )
 
@@ -199,3 +200,34 @@ elif page == "4. Non-Christian Historical Sources":
             st.info(f"**Primary Text Excerpt:**\n\n> *\"{src['Key_Excerpt']}\"*")
             st.markdown(f"**Historical Significance:** {src['Historical_Significance']}")
             st.divider()
+
+elif page == "5. Synoptic Gospels Comparator":
+    st.title("Synoptic Gospels & Q-Source Comparator")
+    st.markdown("Compare parallel passages across **Matthew, Mark, and Luke** side-by-side to explore Markan priority, Q-source material, and editorial redaction.")
+
+    df_syn = pd.read_csv("synoptic_parallels.csv")
+    src_filter = st.selectbox("Filter by Source Tradition:", ["All Traditions"] + list(df_syn["Source_Type"].unique()))
+    syn_subset = df_syn if src_filter == "All Traditions" else df_syn[df_syn["Source_Type"] == src_filter]
+
+    selected_pericope = st.selectbox("Select a Parallel Pericope:", syn_subset["Pericope"].tolist())
+    row = syn_subset[syn_subset["Pericope"] == selected_pericope].iloc[0]
+
+    st.subheader(f"{row['Pericope']}  |  Tradition: `{row['Source_Type']}`")
+    st.divider()
+
+    col_matt, col_mark, col_luke = st.columns(3)
+    with col_matt:
+        st.info(f"### Matthew\n**{row['Matthew_Ref']}**")
+        st.write(row["Matthew_Text"])
+
+    with col_mark:
+        st.success(f"### Mark (Earliest)\n**{row['Mark_Ref']}**")
+        st.write(row["Mark_Text"])
+
+    with col_luke:
+        st.warning(f"### Luke\n**{row['Luke_Ref']}**")
+        st.write(row["Luke_Text"])
+
+    st.divider()
+    st.markdown(f"### Editorial & Source-Critical Notes")
+    st.write(row["Redaction_Notes"])
