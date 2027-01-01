@@ -103,7 +103,8 @@ page = st.sidebar.radio(
     (
         "1. Manuscript Explorer",
         "2. Textual Variant Comparator",
-        "3. Historical Jesus & Lecture Hub"
+        "3. Historical Jesus & Lecture Hub",
+        "4. Non-Christian Historical Sources"
     )
 )
 
@@ -181,4 +182,20 @@ elif page == "3. Historical Jesus & Lecture Hub":
                 st.markdown(f"**Speaker / Institution:** {lec['Scholar']}")
                 st.markdown(f"**Topic:** {lec['Topic']}")
                 st.write(lec["Focus"])
+            st.divider()
+
+elif page == "4. Non-Christian Historical Sources":
+    st.title("Non-Christian Historical Sources on Jesus")
+    st.markdown("Examine 1st- and 2nd-century Roman, Jewish, and Stoic references to Jesus outside the New Testament.")
+
+    df_hist = pd.read_csv("historical_sources.csv")
+    selected_author = st.selectbox("Select an Ancient Author:", ["All Authors"] + list(df_hist["Author"].unique()))
+    hist_subset = df_hist if selected_author == "All Authors" else df_hist[df_hist["Author"] == selected_author]
+
+    for _, src in hist_subset.iterrows():
+        with st.container():
+            st.subheader(f"{src['Author']} — {src['Work']} (c. {src['Approx_Year']} CE)")
+            st.caption(f"Background / Role: {src['Affiliation']}")
+            st.info(f"**Primary Text Excerpt:**\n\n> *\"{src['Key_Excerpt']}\"*")
+            st.markdown(f"**Historical Significance:** {src['Historical_Significance']}")
             st.divider()
