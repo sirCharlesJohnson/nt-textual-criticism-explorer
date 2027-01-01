@@ -143,6 +143,22 @@ if page == "1. Manuscript Explorer":
         fig_tt = px.pie(filtered_ms, names="Text_Type", title="Distribution by Text-Type", hole=0.4)
         st.plotly_chart(fig_tt, use_container_width=True)
 
+    st.subheader("Where These Manuscripts Are Housed Today")
+    if not filtered_ms.empty and "lat" in filtered_ms.columns:
+        fig_map = px.scatter_geo(
+            filtered_ms,
+            lat="lat",
+            lon="lon",
+            hover_name="Name",
+            hover_data={"ID": True, "Location": True, "Approx_Year": True, "lat": False, "lon": False},
+            color="Category",
+            projection="natural earth",
+            title="Modern Repository Locations of Filtered Witnesses"
+        )
+        fig_map.update_traces(marker=dict(size=12, line=dict(width=1, color="DarkSlateGrey")))
+        fig_map.update_layout(height=420, margin=dict(l=0, r=0, t=40, b=0))
+        st.plotly_chart(fig_map, use_container_width=True)
+
     st.subheader("Manuscript Catalog Details")
     st.dataframe(filtered_ms, use_container_width=True, hide_index=True)
 
