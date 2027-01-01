@@ -43,7 +43,7 @@ An interactive Streamlit study tool and data explorer for examining early Greek 
 
 To run locally:
 ```bash
-git clone https://https://github.com
+git clone https://github.com/sirCharlesJohnson/nt-textual-criticism-explorer.git/sirCharlesJohnson/
 cd nt-textual-criticism-explorer
 pip install -r requirements.txt
 streamlit run nt_explorer.py
